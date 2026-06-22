@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skylar的小圆满手作铺</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <img src="./assets/bracelet-collection-contrast.png" alt="" class="hero__image" />
+        <div class="hero__shade"></div>
+        <nav class="topbar" aria-label="主导航">
+          <div class="brand">
+            <span class="brand__mark"></span>
+            <span>Skylar的小圆满手作铺</span>
+          </div>
+          <div class="topbar__actions">
+            <button class="icon-button" id="saveDesign" title="保存方案" aria-label="保存方案">
+              <span aria-hidden="true">↓</span>
+            </button>
+            <button class="primary-action" id="buyAll">生成购买清单</button>
+          </div>
+        </nav>
+        <section class="hero__content" aria-labelledby="pageTitle">
+          <p class="eyebrow">AI 搭配 · 珠材百科 · 手作采购</p>
+          <h1 id="pageTitle">Skylar的小圆满手作铺</h1>
+          <p>
+            手串是圆的，日子也是圆的。<br />
+            我们串的不是珠子，是掌心里的小圆满。
+          </p>
+        </section>
+      </header>
+
+      <main class="workspace">
+        <section class="panel library-panel" aria-labelledby="libraryTitle">
+          <div class="panel__header">
+            <div>
+              <p class="label">珠子库</p>
+              <h2 id="libraryTitle">选择珠子</h2>
+            </div>
+            <select id="materialFilter" aria-label="筛选材质">
+              <option value="all">全部材质</option>
+              <option value="玉石">玉石</option>
+              <option value="水晶">水晶</option>
+              <option value="木质">木质</option>
+              <option value="金属">金属</option>
+            </select>
+          </div>
+          <div class="bead-grid" id="beadGrid"></div>
+        </section>
+
+        <section class="maker" aria-labelledby="makerTitle">
+          <div class="maker__header">
+            <div>
+              <p class="label">当前方案</p>
+              <h2 id="makerTitle">我的手串</h2>
+            </div>
+            <div class="maker__tools">
+              <button class="tool-button" id="undoBead" title="撤回上一步" aria-label="撤回上一步">↶</button>
+              <button class="tool-button" id="clearDesign" title="清空手串" aria-label="清空手串">×</button>
+            </div>
+          </div>
+
+          <div class="bracelet-stage" aria-live="polite">
+            <div class="bracelet-ring" id="braceletRing"></div>
+            <div class="empty-state" id="emptyState">从左侧选择珠子，开始搭配</div>
+          </div>
+
+          <div class="controls controls--single">
+            <label class="range-control">
+              <span>腕围 <strong id="wristLabel">16.0 cm</strong></span>
+              <input id="wristSize" type="range" min="14" max="20" value="16" step="0.5" />
+            </label>
+          </div>
+
+          <div class="ai-strip">
+            <div>
+              <p class="label">AI 建议</p>
+              <p id="aiAdvice">先选一颗主珠，系统会根据材质和色彩给出搭配建议。</p>
+            </div>
+            <button id="autoDesign">随机生成</button>
+          </div>
+        </section>
+
+        <aside class="panel info-panel" aria-labelledby="infoTitle">
+          <div class="panel__header">
+            <div>
+              <p class="label">百科</p>
+              <h2 id="infoTitle">珠材信息</h2>
+            </div>
+          </div>
+          <div id="beadInfo" class="bead-info"></div>
+          <div class="shopping-list">
+            <div class="shopping-list__head">
+              <h3>采购清单</h3>
+              <span id="totalCount">0 颗</span>
+            </div>
+            <ul id="shoppingItems"></ul>
+          </div>
+        </aside>
+      </main>
+
+      <section class="template-section" aria-labelledby="templateTitle">
+        <div class="template-section__head">
+          <div>
+            <p class="label">模板库</p>
+            <h2 id="templateTitle">流行手串复刻</h2>
+          </div>
+          <p>每个系列保留 3 张参考图，点击卡片即可按风格复刻成一整圈手串。</p>
+        </div>
+        <div class="template-grid" id="templateGrid"></div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
